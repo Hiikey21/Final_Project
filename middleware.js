@@ -15,13 +15,8 @@ export function middleware(request) {
     currentPath.startsWith(route.toLowerCase())
   );
 
-  // Debug logging
-  console.log(`Middleware triggered for ${currentPath}`);
-  console.log(`Token present: ${!!token}, Protected route: ${isProtected}`);
-
   // Handle unauthorized access to protected routes
   if (isProtected && !token) {
-    console.log('Redirecting to home with unauthorized flag');
     const url = new URL('/', request.url);
     url.searchParams.set('unauthorized', 'true');
     
@@ -46,9 +41,7 @@ export function middleware(request) {
 export const config = {
   matcher: [
     '/admin/:path*',
-    '/products/:path*',  // Made consistent lowercase
-    '/checkout/:path*',  // Made consistent lowercase
-    // Alternative matcher for comprehensive coverage:
-    // '/((?!api|_next/static|_next/image|favicon.ico).*)'
+    '/products/:path*',
+    '/checkout/:path*',
   ]
 };

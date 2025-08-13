@@ -1,15 +1,16 @@
 import "./globals.css";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import ClientLayout from "@/components/ClientLayout";
-import { Suspense } from "react"; // ✅ Import Suspense
+import { Suspense } from "react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -24,8 +25,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {/* ✅ Wrap in Suspense to fix build error */}
+      <body className={`${inter.variable} ${poppins.variable} antialiased`}>
         <Suspense fallback={null}>
           <ClientLayout>{children}</ClientLayout>
         </Suspense>
