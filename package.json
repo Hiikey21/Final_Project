@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.js",
+    "build:next": "next build",
     "start": "next start",
     "lint": "next lint",
-    "export": "next build && next export",
-    "clean": "rm -rf .next out"
+    "clean": "rimraf .next out",
+    "prebuild": "npm run clean"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
@@ -28,10 +29,15 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
+    "critters": "^0.0.20",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.5",
-    "gh-pages": "^6.3.0",
     "postcss": "^8.5.6",
+    "rimraf": "^5.0.5",
     "tailwindcss": "^3.4.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
   }
 }

@@ -4,11 +4,11 @@ import User from "@/models/User"
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-// Connect to MongoDB
-await connectToDB();
-
 export async function POST(request) {
   try {
+    // Connect to MongoDB only when the function is called
+    await connectToDB();
+    
     const { email, password, name, action } = await request.json();
 
     if (action === 'signup') {
